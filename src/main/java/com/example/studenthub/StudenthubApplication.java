@@ -9,5 +9,4 @@ public class StudenthubApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(StudenthubApplication.class, args);
 	}
-
 }
