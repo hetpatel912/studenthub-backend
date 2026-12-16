@@ -1,3 +1,4 @@
+
 package com.example.studenthub.controller;
 
 import com.example.studenthub.entity.Student;
@@ -17,13 +18,43 @@ public class StudentController {
         this.repository = repository;
     }
 
+    // CREATE - Add Student
     @PostMapping
     public Student addStudent(@RequestBody Student student) {
         return repository.save(student);
     }
 
+    // READ - Get All Students
     @GetMapping
     public List<Student> getStudents() {
         return repository.findAll();
+    }
+
+    // UPDATE - Update Student
+    @PutMapping("/{id}")
+    public Student updateStudent(
+            @PathVariable Long id,
+            @RequestBody Student student) {
+
+        Student existingStudent = repository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found"));
+
+        existingStudent.setName(student.getName());
+
+        return repository.save(existingStudent);
+    }
+
+    // DELETE - Delete Student
+    @DeleteMapping("/{id}")
+    public String deleteStudent(@PathVariable Long id) {
+
+        if (!repository.existsById(id)) {
+            throw new RuntimeException("Student not found");
+        }
+
+        repository.deleteById(id);
+
+        return "Student deleted successfully";
     }
 }
