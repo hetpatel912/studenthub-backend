@@ -33,7 +33,7 @@ public class StudentController {
     // UPDATE - Update Student
     @PutMapping("/{id}")
     public Student updateStudent(
-            @PathVariable Long id,
+            @PathVariable Integer id,
             @RequestBody Student student) {
 
         Student existingStudent = repository.findById(id)
@@ -47,7 +47,7 @@ public class StudentController {
 
     // DELETE - Delete Student
     @DeleteMapping("/{id}")
-    public String deleteStudent(@PathVariable Long id) {
+    public String deleteStudent(@PathVariable Integer id) {
 
         if (!repository.existsById(id)) {
             throw new RuntimeException("Student not found");
